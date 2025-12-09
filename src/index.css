@@ -1,0 +1,273 @@
+@import url("https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+	:root {
+		--background: 0 0% 100%;
+		--foreground: 20 10% 15%;
+
+		--card: 0 0% 98%;
+		--card-foreground: 20 10% 15%;
+
+		--popover: 0 0% 100%;
+		--popover-foreground: 20 10% 15%;
+
+		--primary: 0 35% 45%;
+		--primary-foreground: 0 0% 100%;
+
+		--secondary: 15 30% 92%;
+		--secondary-foreground: 20 10% 15%;
+
+		--muted: 15 20% 95%;
+		--muted-foreground: 20 10% 40%;
+
+		--accent: 15 30% 92%;
+		--accent-foreground: 0 35% 45%;
+
+		--destructive: 0 72% 50%;
+		--destructive-foreground: 0 0% 100%;
+
+		--border: 20 15% 88%;
+		--input: 20 15% 88%;
+		--ring: 0 35% 45%;
+
+		--radius: 0.5rem;
+
+		--sidebar-background: 0 0% 98%;
+		--sidebar-foreground: 20 10% 15%;
+		--sidebar-primary: 0 35% 45%;
+		--sidebar-primary-foreground: 0 0% 100%;
+		--sidebar-accent: 15 30% 92%;
+		--sidebar-accent-foreground: 20 10% 15%;
+		--sidebar-border: 20 15% 88%;
+		--sidebar-ring: 0 35% 45%;
+
+		--chart-1: 0 35% 45%;
+		--chart-2: 15 40% 55%;
+		--chart-3: 30 30% 50%;
+		--chart-4: 45 25% 45%;
+		--chart-5: 20 10% 40%;
+
+		--sidebar: 0 0% 98%;
+
+		--font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+		--font-serif: "Lora", ui-serif, Georgia, serif;
+		--font-mono: "Inconsolata", ui-monospace, monospace;
+
+		--shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+		--shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+		--shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
+			0 1px 2px -1px hsl(0 0% 0% / 0.1);
+		--shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1),
+			0 1px 2px -1px hsl(0 0% 0% / 0.1);
+		--shadow-md: 0 4px 6px -1px hsl(0 0% 0% / 0.1),
+			0 2px 4px -1px hsl(0 0% 0% / 0.06);
+		--shadow-lg: 0 10px 15px -3px hsl(0 0% 0% / 0.1),
+			0 4px 6px -2px hsl(0 0% 0% / 0.05);
+		--shadow-xl: 0 20px 25px -5px hsl(0 0% 0% / 0.1),
+			0 10px 10px -5px hsl(0 0% 0% / 0.04);
+		--shadow-2xl: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+
+		--tracking-normal: 0em;
+		--spacing: 0.25rem;
+	}
+
+	.dark {
+		--background: 20 10% 10%;
+		--foreground: 0 0% 95%;
+
+		--card: 20 10% 14%;
+		--card-foreground: 0 0% 95%;
+
+		--popover: 20 10% 14%;
+		--popover-foreground: 0 0% 95%;
+
+		--primary: 0 40% 55%;
+		--primary-foreground: 0 0% 100%;
+
+		--secondary: 20 15% 20%;
+		--secondary-foreground: 0 0% 95%;
+
+		--muted: 20 10% 20%;
+		--muted-foreground: 20 10% 70%;
+
+		--accent: 20 15% 20%;
+		--accent-foreground: 0 40% 55%;
+
+		--destructive: 0 72% 50%;
+		--destructive-foreground: 0 0% 100%;
+
+		--border: 20 10% 25%;
+		--input: 20 10% 25%;
+		--ring: 0 40% 55%;
+		--sidebar-background: 20 10% 10%;
+		--sidebar-foreground: 0 0% 95%;
+		--sidebar-primary: 0 40% 55%;
+		--sidebar-primary-foreground: 0 0% 100%;
+		--sidebar-accent: 20 15% 20%;
+		--sidebar-accent-foreground: 0 0% 95%;
+		--sidebar-border: 20 10% 25%;
+		--sidebar-ring: 0 40% 55%;
+		--chart-1: 0 40% 55%;
+		--chart-2: 15 45% 60%;
+		--chart-3: 30 35% 55%;
+		--chart-4: 45 30% 50%;
+		--chart-5: 20 10% 50%;
+		--sidebar: 20 10% 14%;
+	}
+}
+
+@layer base {
+	* {
+		@apply border-border;
+	}
+
+	body {
+		@apply bg-background text-foreground;
+	}
+}
+
+@media (width<=769px) {
+	.team-item {
+		max-width: 560px;
+		margin-inline: auto;
+		& img {
+			max-height: 500px;
+		}
+	}
+}
+@media (width<=380px) {
+	.menu-item-main-div {
+		flex-direction: column;
+	}
+	.menu-item-img-div {
+		width: auto !important;
+		height: 10rem;
+	}
+}
+@media (width<=340px) {
+	.contact-info-div {
+		width: 90%;
+		& p {
+			font-size: 14px !important;
+		}
+	}
+	.map-div {
+		width: 100%;
+	}
+	.contact-form {
+		width: 90%;
+	}
+}
+@media (width<=300px) {
+	.contact-form,
+	.contact-info-div {
+		width: calc(100% - 50px);
+	}
+}
+
+@layer components {
+	.glass-card {
+		background: linear-gradient(
+			135deg,
+			hsl(var(--card) / 0.9),
+			hsl(var(--secondary) / 0.7)
+		);
+		border: 1px solid hsl(var(--border));
+		backdrop-filter: blur(8px);
+	}
+
+	.shine-border {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.shine-border::after {
+		content: "";
+		position: absolute;
+		inset: -1px;
+		background: linear-gradient(
+			120deg,
+			transparent,
+			hsl(var(--primary) / 0.4),
+			transparent
+		);
+		background-size: 200% 100%;
+		animation: shine 2.5s linear infinite;
+		opacity: 0.8;
+		z-index: -1;
+	}
+
+	.tilt-on-hover {
+		transform-style: preserve-3d;
+		transition: transform 300ms ease, box-shadow 300ms ease;
+	}
+
+	.tilt-on-hover:hover {
+		transform: translateY(-6px) rotateX(1deg) rotateY(-1deg);
+		box-shadow: var(--shadow-lg);
+	}
+
+	.shine-overlay {
+		position: relative;
+		overflow: hidden;
+	}
+
+	.shine-overlay::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			circle at 20% 20%,
+			hsl(var(--primary) / 0.3),
+			transparent 40%
+		);
+		opacity: 0;
+		transition: opacity 300ms ease;
+	}
+
+	.shine-overlay:hover::after {
+		opacity: 1;
+	}
+
+	.hero-spotlight {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+				circle at 30% 40%,
+				hsl(var(--primary) / 0.18),
+				transparent 45%
+			),
+			radial-gradient(
+				circle at 70% 60%,
+				hsl(var(--primary) / 0.18),
+				transparent 45%
+			);
+		mix-blend-mode: screen;
+		animation: hero-glow 14s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes hero-glow {
+	0% {
+		transform: scale(1);
+		opacity: 0.5;
+	}
+	50% {
+		transform: scale(1.05);
+		opacity: 0.8;
+	}
+	100% {
+		transform: scale(1);
+		opacity: 0.5;
+	}
+}

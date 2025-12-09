@@ -1,0 +1,29 @@
+# dependencies
+/node_modules
+/package-lock.json
+/yarn.lock
+
+# build artifacts
+/build
+/dist
+/public/build
+
+# environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# logs and cache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+# Diagnostic information logged by npm help-search
+npm-search-path.txt
+
+# Editor/OS specific files (optional, can be added globally)
+.idea/             # JetBrains IDEs
+.vscode/           # VS Code
+.DS_Store          # macOS
+Thumbs.db          # Windows
